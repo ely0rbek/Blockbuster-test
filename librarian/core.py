@@ -2,6 +2,7 @@
 
 import csv
 import json
+import requests
 
 from typing import List, Optional
 
@@ -102,20 +103,33 @@ class Library:
 
 
 #------------------------------- working with json files ---------------------------------
-employee_data = {
-    "name": "Alice",
-    "department": "Engineering",
-    "year_born": 1990,
-    "skills": ["Python", "Data Analysis", "Git"]
-}
+# employee_data = {
+#     "name": "Alice",
+#     "department": "Engineering",
+#     "year_born": 1990,
+#     "skills": ["Python", "Data Analysis", "Git"]
+# }
 
-with open("alice.json",'w') as f:
-    json.dump(employee_data,f,indent=4)
+# with open("alice.json",'w') as f:
+#     json.dump(employee_data,f,indent=4)
 
 
-with open('alice.json','r') as f:
-    data=json.load(f)
+# with open('alice.json','r') as f:
+#     data=json.load(f)
 
-print(type(data))
-print(data)
-print(f"second skill is {data['skills'][1]}")
+# print(type(data))
+# print(data)
+# print(f"second skill is {data['skills'][1]}")
+
+
+
+
+
+#------------------------------- working with API -------------------------------------
+url="https://jsonplaceholder.typicode.com/todos/1"
+response=requests.get(url)
+print(f"Status code: {response.status_code}")
+if response.status_code==200:
+    data=response.json()
+    print(json.dumps(data,indent=2))
+else:print(f"Error: Failed to fetch data. Status code: {response.status_code}")
