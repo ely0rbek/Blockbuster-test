@@ -1,0 +1,4 @@
+First line
+Second line
+third line
+New line was appended
