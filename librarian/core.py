@@ -32,8 +32,7 @@ class Library:
     def salomlash(self,name: str)->str | int:
         print("qalesan")
     
-    def hayrlash(self)-> str:
-        print("hayrlashmoqdaman")
+
 
 
 
