@@ -1,5 +1,8 @@
 "#Main logic"
 
+import csv
+import json
+
 from typing import List, Optional
 
 from .models import Book
@@ -49,12 +52,30 @@ with open("my_file.txt","w") as f:
 with open("my_file.txt","a") as f:
     f.write("New line was appended")
 
-with open("my_file.txt","r") as f:
-    print(f.read())
+# with open("my_file.txt","r") as f:
+#     print(f.read())
 
 
 
+header=["name","department","year_born"]
+employees=[
+    ['Alice','Engineer',1990],
+    ['Bob','Marketing',1985],
+    ['Charlie','Engineer',1992]
+]
 
+with open('employees.csv','w',newline='') as f:
+    writer=csv.writer(f)
+    writer.writerow(header)
+    writer.writerows(employees)
+
+
+with open('employees.csv','r') as f:
+    reader=csv.reader(f)
+    headers=next(reader)
+    print(f"Header: {headers}")
+    for row in reader:
+        print(f"{row[0]} works in {row[1]} and was born in {row[2]}.")
 
 # a_navoiy=Library("Alisher Navoiy")
 
