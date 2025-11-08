@@ -34,7 +34,6 @@ class Library:
     
 
 
-print("New world")
 
 
 # a_navoiy=Library("Alisher Navoiy")
