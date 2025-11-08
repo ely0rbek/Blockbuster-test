@@ -101,7 +101,7 @@ class Library:
 
 
 
-#------------------------------- working with csv files ---------------------------------
+#------------------------------- working with json files ---------------------------------
 employee_data = {
     "name": "Alice",
     "department": "Engineering",
